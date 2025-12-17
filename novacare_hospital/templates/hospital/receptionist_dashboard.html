@@ -1,0 +1,51 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Receptionist Dashboard{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 2rem;">
+    <h1>Receptionist Dashboard</h1>
+    <p>Welcome, {{ user.get_full_name }}</p>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <a href="{% url 'receptionist_book' %}" class="btn btn-primary">Book Appointment for Walk-in</a>
+    <a href="{% url 'doctor_availability' %}" class="btn btn-secondary" style="margin-left: 1rem;">Check Doctor Schedule</a>
+</div>
+
+<div class="card">
+    <h2>Today's Appointments</h2>
+    {% if appointments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.patient.get_full_name }}</td>
+                    <td>Dr. {{ appointment.doctor.user.get_full_name }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.reason|truncatewords:10 }}</td>
+                    <td><span class="badge badge-{{ appointment.status }}">{{ appointment.get_status_display }}</span></td>
+                    <td>
+                        {% if appointment.status == 'scheduled' %}
+                            <a href="{% url 'cancel_appointment' appointment.id %}" class="btn btn-danger" style="padding: 0.4rem 1rem; font-size: 0.9rem;" onclick="return confirm('Cancel this appointment?')">Cancel</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No appointments scheduled for today.</p>
+    {% endif %}
+</div>
+{% endblock %}

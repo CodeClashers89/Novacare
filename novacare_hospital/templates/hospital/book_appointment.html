@@ -1,0 +1,63 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Book Appointment{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 700px; margin: 2rem auto;">
+    <h2>Book an Appointment</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_doctor">Select Doctor</label>
+            {{ form.doctor }}
+        </div>
+        <div class="form-group">
+            <label for="id_appointment_date">Appointment Date</label>
+            {{ form.appointment_date }}
+        </div>
+        <div class="form-group">
+            <label for="id_appointment_time">Appointment Time</label>
+            {{ form.appointment_time }}
+        </div>
+        <div class="form-group">
+            <label for="id_reason">Reason for Visit</label>
+            {{ form.reason }}
+        </div>
+        {% if form.errors %}
+            <div class="message error">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary">Book Appointment</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary" style="margin-left: 1rem;">Cancel</a>
+    </form>
+</div>
+
+<div class="card" style="max-width: 700px; margin: 2rem auto;">
+    <h2>Available Doctors</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Doctor</th>
+                <th>Specialization</th>
+                <th>Qualification</th>
+                <th>Fee</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>Dr. {{ doctor.user.get_full_name }}</td>
+                <td>{{ doctor.specialization }}</td>
+                <td>{{ doctor.qualification }}</td>
+                <td>₹{{ doctor.consultation_fee }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

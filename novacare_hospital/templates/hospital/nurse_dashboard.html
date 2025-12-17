@@ -1,0 +1,43 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Nurse Dashboard{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 2rem;">
+    <h1>Nurse Dashboard</h1>
+    <p>Welcome, {{ user.get_full_name }}</p>
+</div>
+
+<div class="card">
+    <h2>All Scheduled Appointments</h2>
+    {% if appointments %}
+        <table>
+            <thead>
+    <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+    </tr>
+</thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+    <td>{{ appointment.patient.get_full_name }}</td>
+    <td>Dr. {{ appointment.doctor.user.get_full_name }}</td>
+    <td>{{ appointment.appointment_date }}</td>
+    <td>{{ appointment.appointment_time }}</td>
+    <td>{{ appointment.reason|truncatewords:15 }}</td>
+    <td><span class="badge badge-{{ appointment.status }}">{{ appointment.get_status_display }}</span></td>
+</tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No scheduled appointments for today.</p>
+    {% endif %}
+</div>
+{% endblock %}
+     

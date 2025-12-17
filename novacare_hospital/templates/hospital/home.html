@@ -1,0 +1,46 @@
+{% extends 'hospital/base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>JayShree Krishn🦚🙏🏻<br>Welcome to NovaCare Hospital</h1>
+
+    <p>You believe in us, We believe in almighty, JUST CHILL!!😎</p>
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'register' %}" class="btn btn-primary" style="margin-right: 1rem;">Register as Patient</a>
+        <a href="{% url 'login' %}" class="btn btn-secondary">Staff Login</a>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="stat-card">
+        <h3>24/7</h3>
+        <p>Emergency Services</p>
+    </div>
+    <div class="stat-card">
+        <h3>50+</h3>
+        <p>Expert Doctors</p>
+    </div>
+    <div class="stat-card">
+        <h3>15+</h3>
+        <p>Specializations</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Our Services</h2>
+    <div class="grid">
+        <div>
+            <h3 style="color: #2d7a4f; margin-bottom: 0.5rem;">Easy Appointment Booking</h3>
+            <p>Book, reschedule, or cancel appointments online with ease.</p>
+        </div>
+        <div>
+            <h3 style="color: #2d7a4f; margin-bottom: 0.5rem;">Qualified Doctors</h3>
+            <p>Access to experienced doctors across multiple specializations.</p>
+        </div>
+        <div>
+            <h3 style="color: #2d7a4f; margin-bottom: 0.5rem;">Quality Care</h3>
+            <p>Patient-centered care with modern medical facilities.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

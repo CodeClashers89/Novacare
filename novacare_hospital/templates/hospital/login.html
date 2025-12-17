@@ -1,0 +1,24 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Login - NovaCare Hospital{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 3rem auto;">
+    <h2>Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+    </form>
+    <p style="margin-top: 1rem; text-align: center;">
+        Don't have an account? <a href="{% url 'register' %}" style="color: #2d7a4f; font-weight: 600;">Register here</a>
+    </p>
+</div>
+{% endblock %}

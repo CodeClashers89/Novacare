@@ -1,0 +1,59 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Doctor Availability{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Doctor Availability Schedule</h2>
+    <form method="get" style="margin-bottom: 2rem;">
+        <div class="form-group">
+            <label for="doctor_id">Select Doctor</label>
+            <select name="doctor_id" id="doctor_id" onchange="this.form.submit()" style="width: 100%; padding: 0.75rem; border: 2px solid #e0e0e0; border-radius: 8px;">
+                <option value="">-- Choose a doctor --</option>
+                {% for doctor in doctors %}
+                    <option value="{{ doctor.pk }}" {% if selected_doctor and selected_doctor.pk == doctor.pk %}selected{% endif %}>
+                        Dr. {{ doctor.user.get_full_name }} - {{ doctor.specialization }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+
+    {% if selected_doctor %}
+        <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+            <h3 style="color: #2d7a4f; margin-bottom: 1rem;">Dr. {{ selected_doctor.user.get_full_name }}</h3>
+            <p><strong>Specialization:</strong> {{ selected_doctor.specialization }}</p>
+            <p><strong>Qualification:</strong> {{ selected_doctor.qualification }}</p>
+            <p><strong>Consultation Fee:</strong> ${{ selected_doctor.consultation_fee }}</p>
+        </div>
+
+        {% if availabilities %}
+            <h3 style="color: #2d7a4f; margin-bottom: 1rem;">Available Time Slots</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for availability in availabilities %}
+                    <tr>
+                        <td>{{ availability.date }}</td>
+                        <td>{{ availability.start_time }}</td>
+                        <td>{{ availability.end_time }}</td>
+                        <td><span class="badge badge-scheduled">Available</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No available time slots scheduled for this doctor.</p>
+        {% endif %}
+    {% else %}
+        <p style="text-align: center; color: #666;">Please select a doctor to view their availability schedule.</p>
+    {% endif %}
+</div>
+{% endblock %}

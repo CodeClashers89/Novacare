@@ -1,0 +1,45 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Reschedule Appointment{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 700px; margin: 2rem auto;">
+    <h2>Reschedule Appointment</h2>
+    <div style="background: #e8f5e9; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+        <p><strong>Current Appointment:</strong></p>
+        <p>Doctor: Dr. {{ appointment.doctor.user.get_full_name }}</p>
+        <p>Date: {{ appointment.appointment_date }}</p>
+        <p>Time: {{ appointment.appointment_time }}</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_doctor">Select Doctor</label>
+            {{ form.doctor }}
+        </div>
+        <div class="form-group">
+            <label for="id_appointment_date">New Appointment Date</label>
+            {{ form.appointment_date }}
+        </div>
+        <div class="form-group">
+            <label for="id_appointment_time">New Appointment Time</label>
+            {{ form.appointment_time }}
+        </div>
+        <div class="form-group">
+            <label for="id_reason">Reason for Visit</label>
+            {{ form.reason }}
+        </div>
+        {% if form.errors %}
+            <div class="message error">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary">Reschedule Appointment</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary" style="margin-left: 1rem;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

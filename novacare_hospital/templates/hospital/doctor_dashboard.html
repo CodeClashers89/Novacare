@@ -1,0 +1,57 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 2rem;">
+    <h1>Dr. {{ user.get_full_name }}</h1>
+    <p>{{ doctor.specialization }} | Qualification: {{ doctor.qualification }}</p>
+</div>
+
+<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+    <div class="stat-card">
+        <h3>{{ appointments.count }}</h3>
+        <p>Upcoming Appointments</p>
+    </div>
+    <div class="stat-card">
+        <h3>₹{{ doctor.consultation_fee }}</h3>
+        <p>Consultation Fee</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Appointments</h2>
+    {% if appointments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.patient.get_full_name }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.reason|truncatewords:10 }}</td>
+                    <td><span class="badge badge-{{ appointment.status }}">{{ appointment.get_status_display }}</span></td>
+                    <td>
+                        {% if appointment.status == 'scheduled' %}
+                            <a href="{% url 'cancel_appointment' appointment.id %}" class="btn btn-danger" style="padding: 0.4rem 1rem; font-size: 0.9rem;" onclick="return confirm('Cancel this appointment?')">Cancel</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No upcoming appointments scheduled.</p>
+    {% endif %}
+</div>
+{% endblock %}

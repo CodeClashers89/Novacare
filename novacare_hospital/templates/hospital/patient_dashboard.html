@@ -1,0 +1,52 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Patient Dashboard{% endblock %}
+
+{% block content %}
+<div class="hero" style="padding: 2rem;">
+    <h1>Welcome, {{ user.get_full_name }}!</h1>
+    <p>Manage your appointments and health records</p>
+</div>
+
+<div style="margin-bottom: 2rem;">
+    <a href="{% url 'book_appointment' %}" class="btn btn-primary">Book New Appointment</a>
+    <a href="{% url 'doctor_availability' %}" class="btn btn-secondary" style="margin-left: 1rem;">View Doctor Schedule</a>
+</div>
+
+<div class="card">
+    <h2>Your Appointments</h2>
+    {% if appointments %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>Dr. {{ appointment.doctor.user.get_full_name }}</td>
+                    <td>{{ appointment.appointment_date }}</td>
+                    <td>{{ appointment.appointment_time }}</td>
+                    <td>{{ appointment.reason|truncatewords:10 }}</td>
+                    <td><span class="badge badge-{{ appointment.status }}">{{ appointment.get_status_display }}</span></td>
+                    <td>
+                        {% if appointment.status == 'scheduled' %}
+                            <a href="{% url 'reschedule_appointment' appointment.id %}" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.9rem;">Reschedule</a>
+                            <a href="{% url 'cancel_appointment' appointment.id %}" class="btn btn-danger" style="padding: 0.4rem 1rem; font-size: 0.9rem;" onclick="return confirm('Are you sure you want to cancel this appointment?')">Cancel</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>You have no appointments. <a href="{% url 'book_appointment' %}" style="color: #2d7a4f; font-weight: 600;">Book your first appointment</a></p>
+    {% endif %}
+</div>
+{% endblock %}
